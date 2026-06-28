@@ -1,0 +1,89 @@
+# 虚拟环境
+.venv/
+python313_venv/
+venv/
+env/
+*.venv/
+
+# 编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 数据文件
+data/
+*.csv
+*.xlsx
+*.json
+*.h5
+*.pkl
+
+# 日志文件
+logs/
+*.log
+*.log.*
+
+# 配置文件
+.env
+.env.local
+.env.*.local
+
+# 测试文件
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# 构建文件
+build/
+dist/
+*.spec
+*.exe
+*.msi
+*.dmg
+
+# IDE文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 缓存文件
+.cache/
+.state/
+
+# 备份文件
+*.bak
+*.backup
+backups/
+
+# 图片文件
+images/
+figures/
+
+# 临时文件
+*.tmp
+*.temp
+
+# 许可证文件
+*.lic
+*.license
+
+# 统计文件
+*.stats
+
+# 其他
+*.pyc
+*.pyd
+*.pyo
+*.so
+*.dll
+*.lib
+*.a
+*.obj
+*.o

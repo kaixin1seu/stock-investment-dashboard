@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background-dark text-text-primary font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-background-card backdrop-blur-xs border border-white/10 rounded-2xl shadow-glass;
+  }
+  
+  .glass-panel {
+    @apply bg-background-card backdrop-blur-xs border border-white/10 rounded-xl;
+  }
+}

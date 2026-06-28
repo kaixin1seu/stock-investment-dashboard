@@ -1,0 +1,44 @@
+# Base dependencies
+requests>=2.32.0
+pandas>=2.2.0
+numpy>=2.0.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+scikit-learn>=1.5.0
+beautifulsoup4>=4.13.0
+lxml>=5.3.0
+tushare>=1.3.0
+python-dotenv>=1.0.0
+
+# Security audit tools
+safety>=3.0.0
+bandit>=1.8.0
+
+# Data processing tools
+# akshare>=1.20.0  # Temporarily commented out
+
+# Task scheduling
+apscheduler>=3.11.0
+
+# Type checking
+mypy>=1.9.0
+
+# Code style
+flake8>=7.1.0
+
+# Testing framework
+pytest>=8.2.0
+
+# Async support
+aiohttp>=3.12.0
+
+# Cache support
+cachetools>=5.5.0
+
+# Web framework
+streamlit>=1.35.0
+
+# Other dependencies
+pywin32>=306  # For Windows shortcut generation
+psutil>=5.9.8  # For system monitoring
+plotly>=5.22.0  # For interactive data visualization

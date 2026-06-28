@@ -1,0 +1,108 @@
+version: '3.9'
+
+x-common: &common
+  restart: unless-stopped
+  environment:
+    - ENVIRONMENT=development
+    - REDIS_HOST=redis
+    - REDIS_PORT=6379
+    - REDIS_DB=0
+    - LOG_LEVEL=INFO
+    - LOG_ROTATION=midnight
+    - LOG_BACKUP_COUNT=7
+    - CACHE_TTL=3600
+    - REQUEST_INTERVAL=1.0
+    - MAX_RETRIES=3
+    - RETRY_DELAY=2.0
+  volumes:
+    - ./logs:/app/logs
+    - ./data:/app/data
+    - ./models:/app/models
+    - ./config:/app/config
+
+x-app: &app
+  <<: *common
+  build: .
+  depends_on:
+    - redis
+
+x-celery: &celery
+  <<: *common
+  build: .
+  depends_on:
+    - redis
+  command: celery -A src.celery_app worker --loglevel=info
+
+x-celery-beat: &celery-beat
+  <<: *common
+  build: .
+  depends_on:
+    - redis
+  command: celery -A src.celery_app beat --loglevel=info
+
+services:
+  # Redis服务
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+
+  # 主应用服务
+  app:
+    <<: *app
+    ports:
+      - "8501:8501"
+      - "8000:8000"  # Prometheus指标端口
+
+  # Celery Worker服务
+  celery-worker:
+    <<: *celery
+
+  # Celery Beat服务，用于周期性任务
+  celery-beat:
+    <<: *celery-beat
+
+  # Prometheus服务
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    depends_on:
+      - app
+
+  # Grafana服务
+  grafana:
+    image: grafana/grafana:10.2.0
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin  # 默认管理员密码，生产环境应修改
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_DOMAIN=localhost
+    depends_on:
+      - prometheus
+
+volumes:
+  redis-data:
+    driver: local
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local

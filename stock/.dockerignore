@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyz
+*.pywz
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+virtualenv/
+python313_venv/
+*.venv/
+
+# Build files
+dist/
+build/
+*.spec
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+!logs/.gitkeep
+
+# Data
+data/
+!data/.gitkeep
+
+# Models
+models/
+!models/.gitkeep
+
+# Config
+config/
+!config/.gitkeep
+
+# Cache
+.cache/
+__pycache__/
+
+# Docker
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# Testing
+coverage.xml
+.coverage
+.tox/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
